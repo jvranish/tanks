@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "target": "es2022",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "checkJs": true,
+    "strict": true,
+    "paths": {
+      "networking/*": ["./vendor/networking/*"],
+      "pcg": ["./vendor/pcg/pcg.js"],
+      "responsive-canvas": ["./vendor/responsive-canvas/responsive-canvas.js"],
+      "signaling-service": ["./vendor/signaling-service/signaling-service.js"],
+      "webrtc": ["./vendor/webrtc/webrtc.js"],
+      "webrtc-sockets": ["./vendor/webrtc-sockets/webrtc-sockets.js"]
+    }
+  }
+}

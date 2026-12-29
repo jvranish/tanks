@@ -5,7 +5,7 @@ type PlayingState = {
   ui_state: "playing";
   joinLink: string;
   isHost: boolean;
-  networkedGame: import("../lib/networking/networked-game").NetworkedGame;
+  networkedGame: import("networking/networked-game").NetworkedGame;
   gameState: import("../tank/game-state").GameState;
 };
 

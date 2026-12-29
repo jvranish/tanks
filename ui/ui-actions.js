@@ -1,9 +1,9 @@
-import { Identity } from "../lib/networking/identity.js";
-import { NetworkedGame } from "../lib/networking/networked-game.js";
+import { Identity } from "networking/identity.js";
+import { NetworkedGame } from "networking/networked-game.js";
 import { loadAudioAssets } from "../tank/assets.js";
 import { GameState } from "../tank/game-state.js";
 import { transitionError, transitionPlaying } from "./ui-state.js";
-import { connect, listen } from "../lib/webrtc-sockets/webrtc-sockets.js";
+import { connect, listen } from "webrtc-sockets";
 
 
 export async function singlePlayerGame() {

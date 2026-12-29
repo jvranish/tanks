@@ -1,4 +1,4 @@
-import { PCG32 } from "../lib/pcg/pcg.js";
+import { PCG32 } from "pcg";
 import { loadAssets } from "./assets.js";
 export class GameState {
   /** @param {Awaited<ReturnType<typeof loadAssets>>} assets */
@@ -12,7 +12,7 @@ export class GameState {
     // Scores are stored separately from tanks because we add and remove tanks on death.
     /** @type {{ [id: string]: { playerName: string; score: number } }} */
     this.scores = {};
-    this.rng = new PCG32();
+    this.rng = PCG32.init();
     this.time = 0;
     this.arenaSize = { x: 2000, y: 2000 };
     this.maxBulletDistance = 800;

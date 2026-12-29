@@ -1,4 +1,4 @@
-import { NetworkedGame } from "./lib/networking/networked-game.js";
+import { NetworkedGame } from "networking/networked-game.js";
 import { GameState } from "./tank/game-state.js";
 
 
@@ -6,7 +6,7 @@ import { GameState } from "./tank/game-state.js";
 
 /**
   * @param {string} initialState
-  * @param {Record<string, import("./lib/networking/message.js").Diagnostic[]>} diagnostics
+  * @param {Record<string, import("networking/message.js").Diagnostic[]>} diagnostics
   */
 async function verifyDiagnostics(initialState, diagnostics) {
   for (const clientId of Object.keys(diagnostics)) {
@@ -49,7 +49,7 @@ document
       if (typeof data !== "string") {
         return;
       }
-      /** @type {{initialState: string, diagnostics: Record<string, import("./lib/networking/message.js").Diagnostic[]}} */
+      /** @type {{initialState: string, diagnostics: Record<string, import("networking/message.js").Diagnostic[]>}} */
       const { initialState, diagnostics } = JSON.parse(data);
 
       // we could also verify that the diagnostics match across all clients

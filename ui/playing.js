@@ -4,13 +4,13 @@ import {
   findElements,
 } from "../lib/not-react-redux/not-react.js";
 import { dispatch } from "../app.js";
-import { ResponsiveCanvasElement } from "../lib/responsive-canvas/responsive-canvas.js";
+import { ResponsiveCanvasElement } from "responsive-canvas";
 import { keyHandlers } from "../tank/input.js";
 import { renderScoreboard } from "./scoreboard.js";
 import { transitionError } from "./ui-state.js";
 import { onFrame } from "../tank/onFrame.js";
-import { NetworkedGame } from "../lib/networking/networked-game.js";
-import { Server } from "../lib/networking/server.js";
+import { NetworkedGame } from "networking/networked-game.js";
+import { Server } from "networking/server.js";
 import { GameState } from "../tank/game-state.js";
 
 /**

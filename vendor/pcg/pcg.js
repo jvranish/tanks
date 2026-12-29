@@ -9,6 +9,12 @@
 //    64-bit unsigned integers. It also uses JSDoc comments that fully specify
 //    the TypeScript types
 
+// TODO
+// - [ ] Maybe fix constructor so we can easily make methods like .clone()
+// - [ ] Remove MAX_UINT64, and replace with BigInt.asUintN ?
+// - [ ] Add a test for different sequences
+// - [ ] Add check to randomBound to verify is integer
+
 export const MAX_UINT64 = 2n ** 64n - 1n;
 
 export function randomUInt64() {
@@ -23,6 +29,17 @@ export function randomUInt64() {
  * https://www.pcg-random.org/
  */
 export class PCG32 {
+
+  /**
+    * Users should use PCG.init() instead for most cases
+    * @param {bigint} state
+    * @param {bigint} inc
+    */
+  constructor(state, inc) {
+    this.state = state;
+    this.inc = inc;
+  }
+
   /**
    * For this generator, there are 2^63 possible sequences of pseudorandom
    * numbers. Each sequence is entirely distinct and has a period of 2^64. The
@@ -38,27 +55,29 @@ export class PCG32 {
    *   any positive 64-bit value, although only the low 63 bits are
    *   significant.
    */
-  constructor(seed = randomUInt64(), seq = randomUInt64()) {
+  static init(seed = randomUInt64(), seq = randomUInt64()) {
     if (seed < 0n || seed > MAX_UINT64) {
       throw new Error("Seed must be a positive 64-bit integer");
     }
     if (seq < 0n || seq > MAX_UINT64) {
       throw new Error("Sequence must be a positive 64-bit integer");
     }
-    this.state = 0n;
-    this.inc = (seq << 1n) | 1n;
-    this.next();
-    this.state = (this.state + seed) & MAX_UINT64;
-    this.next();
+    const pcg = new PCG32(0n, (seq << 1n) | 1n);
+    pcg.next();
+    pcg.state = BigInt.asUintN(64, pcg.state + seed);
+    pcg.next();
+    return pcg;
   }
 
   /** Returns a uniformly distributed random integer between 0 and 2^32 - 1 */
   next() {
     const oldState = this.state;
-    this.state = (oldState * 6364136223846793005n + this.inc) & MAX_UINT64;
+    this.state = BigInt.asUintN(64, oldState * 6364136223846793005n + this.inc);
     const xorShifted = ((oldState >> 18n) ^ oldState) >> 27n;
     const rot = oldState >> 59n;
-    return Number((xorShifted >> rot) | (xorShifted << (-rot & 31n)));
+    return Number(
+      ((xorShifted >> rot) | (xorShifted << (-rot & 31n))) & 0xffffffffn
+    );
   }
 
   /**
@@ -69,11 +88,11 @@ export class PCG32 {
    */
   advance(delta) {
     if (delta < 0) {
-      // To go backwords, we go the "long way around" by going forwards until we
+      // To go backwards, we go the "long way around" by going forwards until we
       // wrap around. We modulo into the uint64 range (to handle numbers more
       // negative than -MAX_UINT64), then add to MAX_UINT64 (but delta is
       // negative so this "subtracts")
-      delta = MAX_UINT64 + (delta & (MAX_UINT64)-1n);
+      delta = MAX_UINT64 + (delta & MAX_UINT64) + 1n;
     }
     // Based on: https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/src/pcg-advance-64.c#L44-L59
     let accMult = 1n;
@@ -159,6 +178,7 @@ export class PCG32 {
       const j = this.randomBound(i + 1);
       [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
     }
+    return newArray;
   }
 
   /**
@@ -173,10 +193,19 @@ export class PCG32 {
 
   /** @param {{ state: string; inc: string }} param */
   static fromJSON({ state, inc }) {
-    return Object.setPrototypeOf({state: BigInt(state), inc: BigInt(inc)}, PCG32.prototype);
+    return new PCG32(BigInt(state), BigInt(inc));
   }
 
   stringify() {
     return { state: this.state.toString(), inc: this.inc.toString() };
+  }
+
+  clone() {
+    return new PCG32(this.state, this.inc);
+  }
+
+  /** @param {PCG32} other */
+  equals(other) {
+    return this.state === other.state && this.inc === other.inc;
   }
 }

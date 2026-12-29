@@ -1,0 +1,55 @@
+{
+  "pages": [
+    "index.html",
+    "diagnostics.html"
+  ],
+  "libs": {
+    "networking": {
+      "commit": "0f5f2a1",
+      "files": {
+        "client.js": "2cf3d1e3fea962ec6d4ca0ebc41dae17738afbd09b73aa081516924c4b382837",
+        "identity.js": "693f546208851c7f7a790dca8aacf7864ae091e2e7da7e6058cb57cfafcd96e0",
+        "message.js": "58b821bdaa66d2e0c925cb09fdc003bbdd0d50809e73af2e9c61c205aa24113a",
+        "networked-game.js": "aca76711afb8b05a2482477c6bbe62300e2865ab4e0012d7adc2c11335020bc4",
+        "server.js": "e9c7253293f607392b114b2c8057ccb57f48efb56b00aac26ea62359825d76eb",
+        "time-chunked-event-queue.js": "73b20ca2355a273eb45bd637251284f8a642399a534162a294bd637f263b9745"
+      }
+    },
+    "pcg": {
+      "commit": "7fa6b2e",
+      "files": {
+        "pcg.js": "13dc33f89f92c8da740d6da34c5b779549f0ae2355ea35096bac26835b14bd25"
+      }
+    },
+    "responsive-canvas": {
+      "commit": "0de6021",
+      "files": {
+        "responsive-canvas.js": "7c2f01b974dc0d0c001bf30b12e14b20506cc8daa444c3e9bb9b6aeacfb98a87"
+      }
+    },
+    "signaling-service": {
+      "commit": "31643b0",
+      "files": {
+        "aes.js": "bf5fb5c592cc50424bd3fddc7109710c64373f77bedc950d2fabaaa61efe94b1",
+        "buffers.js": "23c93311cfb999f0e5bc6047e538a1c7ab58de1cf2b38116ad130d87b8edce49",
+        "error.js": "18f4754f8f1506a5874ef582f5f0ece5eb23a96ae2d7deaf85b1bd4e3f7620ec",
+        "kv-store.js": "fe724c04b9246184d1a9936c9066b0af026145ba1a63799a1e6fc802d1ad6390",
+        "oneshot.js": "f4d8f8765b84a85126cdc884ede5fd8d6c63c6b9531dba38fcb838eabe6776e2",
+        "signaling-service.js": "0776b8dd2f27cd1def1751009112fe0814e5a57f9562a611b812c0bea2314148",
+        "waiting-list.js": "8675a21c483c41cd2623a86173b28f37e10e0341c15300b4932b6a5b84e4fa52"
+      }
+    },
+    "webrtc": {
+      "commit": "c025d98",
+      "files": {
+        "webrtc.js": "442316da661cc45fddcfb49125d903f1dd967a4232d7e2f8135365b450180591"
+      }
+    },
+    "webrtc-sockets": {
+      "commit": "34f4cb8-dirty",
+      "files": {
+        "webrtc-sockets.js": "424c0eff13239605b6f7798f010321bc9ad0b00c36a60a9d5bbbcf0aaa6b116f"
+      }
+    }
+  }
+}

@@ -149,7 +149,7 @@ export class WebRTCError extends Error {
 
 export let defaultIceServers = [
   {
-    urls: "stun:stun.wtfismyip.com",
+    urls: "stun:stun.l.google.com:19302",
   },
 ];
 

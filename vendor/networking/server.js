@@ -33,11 +33,11 @@ export class Server {
       timeChunkMs: options.tickChunkMs,
       now: options.now,
     });
-    /** @type {{ [key: string]: RTCDataChannel }} */
+    /** @type { Record<string, RTCDataChannel> } */
     this.clients = {};
     this.clientId = clientId;
 
-    /** @type {{ [key: string]: (diagnostics: Diagnostic[]) => void }} */
+    /** @type { Record<string, (diagnostics: Diagnostic[]) => void> } */
     this.diagnosticsCollectors = {};
 
     /** @type {number | null} */

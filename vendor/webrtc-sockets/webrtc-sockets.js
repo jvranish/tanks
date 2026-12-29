@@ -1,5 +1,5 @@
-import { WaitingList, Oneshot } from "./signaling-service/signaling-service.js";
-import { startOffer, answerOffer, defaultOptions } from "./webrtc/webrtc.js";
+import { WaitingList, Oneshot } from "signaling-service";
+import { startOffer, answerOffer, defaultOptions } from "webrtc";
 
 /**
  * @param {string} token

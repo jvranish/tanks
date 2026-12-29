@@ -1,5 +1,5 @@
 import { dispatch } from "../app.js";
-import { NetworkedGame } from "../lib/networking/networked-game.js";
+import { NetworkedGame } from "networking/networked-game.js";
 import { GameState } from "../tank/game-state.js";
 import { hostGame, joinGame, singlePlayerGame } from "./ui-actions.js";
 

@@ -1,6 +1,6 @@
 
 import { GameState } from "./game-state.js";
-import { PCG32 } from "../lib/pcg/pcg.js";
+import { PCG32 } from "pcg";
 
 /**
  * @typedef {{
@@ -164,7 +164,7 @@ function drawGround({ state, context }, origin) {
       const offsetX = tx * tileWidth - origin.x;
       const offsetY = ty * tileHeight - origin.y;
 
-      let pcg = new PCG32(
+      let pcg = PCG32.init(
         BigInt(123),
         BigInt(
           (tx % numXTiles) +
